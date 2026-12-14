@@ -41,7 +41,7 @@ public class Rectangulo {
 	public void setLongitud(double nuevaLongitud) {
 
 		if (nuevaLongitud < LONGITUD_MINIMA || nuevaLongitud >= LONGITUD_MAXIMA) {
-			System.out.println("ERROR, parametros no valido");// Provisional
+			System.out.println("ERROR, parametros no validos");// Provisional
 
 		} else {
 			longitud = nuevaLongitud;
@@ -51,7 +51,7 @@ public class Rectangulo {
 	public void setAncho(double nuevoAncho) {
 
 		if (nuevoAncho < ANCHO_MINIMO || nuevoAncho >= ANCHO_MAXIMO) {
-			System.out.println("ERROR, parametros no valido");// Provisional
+			System.out.println("ERROR, parametros no validoS");// Provisional
 
 		} else {
 			ancho = nuevoAncho;
@@ -62,7 +62,7 @@ public class Rectangulo {
 
 	public String toString() {
 		String datosRectangulo;
-		datosRectangulo = "Longitud=" + longitud + " / " + "Ancho=" + ancho;
+		datosRectangulo = "Longitud= " + longitud + " / " + "Ancho= " + ancho;
 
 		return datosRectangulo;
 
