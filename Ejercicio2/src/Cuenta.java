@@ -47,20 +47,22 @@ public class Cuenta {
 	}
 
 	public void sacarDinero(double reintegroRealizado) {
+
 		if (reintegroRealizado <= 0 || reintegroRealizado > saldo) {
 			System.out.println("No se puede retirar esta cantidad");// PROVISIONAL
 		} else {
 			saldo = saldo - reintegroRealizado;
-			contadorRetiros++;
+			numeroReintegros++;
 		}
 	}
 
 	public void ingresarDinero(double ingresoRealizado) {
+
 		if (ingresoRealizado < 0) {
 			System.out.println("ERROR, cantidad negativa");// PROVISIONAL
 		} else {
 			saldo = saldo + ingresoRealizado;
-			contadorIngresos++;
+			numeroIngresos++;
 		}
 	}
 }
