@@ -19,6 +19,7 @@ public class Principal {
 			salida = tratarMenu(opcionSeleccionada, cuenta);
 		} while (salida != 'S');
 
+		System.out.println("Ha salido del sistema.");
 	}
 
 	private static char tratarMenu(int opcionSeleccionada, Cuenta cuenta) {
@@ -41,39 +42,12 @@ public class Principal {
 			break;
 		case 4:
 			System.out.println("Desea salir?");
-			salida = teclado.nextLine().charAt(0);
-			salida = Character.toUpperCase(salida);
+			salida = 'S';
+			break;
 
-			break;
-		default:
-			break;
 		}
 
 		return salida;
-
-	}
-
-	private static void realizarIngreso() {
-		double ingresoRealizado;
-
-		System.out.println("Introduzca la cantidad a ingresar: ");
-		ingresoRealizado = teclado.nextDouble();
-
-		Cuenta cuenta = new Cuenta(ingresoRealizado);
-
-		cuenta.ingresarDinero(ingresoRealizado);
-
-	}
-
-	private static void realizarRetiro() {
-		double reintegroRealizado;
-
-		System.out.println("Introduzca la cantidad a retirar: ");
-		reintegroRealizado = teclado.nextDouble();
-
-		Cuenta cuenta = new Cuenta(reintegroRealizado);
-
-		cuenta.sacarDinero(reintegroRealizado);
 
 	}
 
@@ -88,6 +62,7 @@ public class Principal {
 			System.out.println("2.Realizar ingreso");
 			System.out.println("3.Consultar saldo y operaciones");
 			System.out.println("4.Confirmar y salir");
+			System.out.print("Opción: ");
 			opcionSeleccionada = teclado.nextInt();
 		} while (opcionSeleccionada < 1 || opcionSeleccionada > 4);
 

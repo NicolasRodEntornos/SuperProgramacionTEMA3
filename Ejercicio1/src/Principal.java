@@ -19,7 +19,7 @@ public class Principal {
 	private static Rectangulo crearRectangulo() {
 
 		double longitud, ancho;
-
+		
 		System.out.println("Introduce la longitud del rectangulo: ");
 		longitud = teclado.nextDouble();
 

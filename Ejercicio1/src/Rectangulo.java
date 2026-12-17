@@ -14,7 +14,7 @@ public class Rectangulo {
 	private double ancho;
 
 	// Metodos Constructores
-	public Rectangulo(double parametroLongitud, double parametroAncho) {
+	public Rectangulo(double parametroLongitud, double parametroAncho) throws RectanguloException {
 
 		setLongitud(parametroLongitud);
 		setAncho(parametroAncho);
@@ -38,24 +38,24 @@ public class Rectangulo {
 	}
 
 	// Metodos SET
-	public void setLongitud(double nuevaLongitud) {
+	public void setLongitud(double nuevaLongitud) throws RectanguloException {
 
 		if (nuevaLongitud < LONGITUD_MINIMA || nuevaLongitud >= LONGITUD_MAXIMA) {
-			System.out.println("ERROR, parametros no validos");// Provisional
+			throw new RectanguloException("Error");// Provisional
 
-		} else {
+		} 
 			longitud = nuevaLongitud;
 		}
-	}
+	
 
-	public void setAncho(double nuevoAncho) {
+	public void setAncho(double nuevoAncho) throws RectanguloException {
 
 		if (nuevoAncho < ANCHO_MINIMO || nuevoAncho >= ANCHO_MAXIMO) {
-			System.out.println("ERROR, parametros no validoS");// Provisional
+			throw new RectanguloException("Error");
 
-		} else {
-			ancho = nuevoAncho;
 		}
+		
+		ancho = nuevoAncho;
 	}
 
 	// Metodo toString

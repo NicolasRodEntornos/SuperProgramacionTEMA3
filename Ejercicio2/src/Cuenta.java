@@ -51,8 +51,8 @@ public class Cuenta {
 		if (reintegroRealizado <= 0 || reintegroRealizado > saldo) {
 			System.out.println("No se puede retirar esta cantidad");// PROVISIONAL
 		} else {
-			saldo = saldo - reintegroRealizado;
-			numeroReintegros++;
+			this.saldo = this.saldo - reintegroRealizado;
+			this.numeroReintegros++;
 		}
 	}
 
@@ -61,8 +61,19 @@ public class Cuenta {
 		if (ingresoRealizado < 0) {
 			System.out.println("ERROR, cantidad negativa");// PROVISIONAL
 		} else {
-			saldo = saldo + ingresoRealizado;
-			numeroIngresos++;
+			this.saldo = this.saldo + ingresoRealizado;
+			this.numeroIngresos++;
+		}
+	}
+
+	public void transferir(Cuenta cuentaDestino, double cantidad) {
+
+		if (cantidad <= 0 || cantidad > this.saldo) {
+			System.out.println("No se puede transferir esta cantidad");
+		} else {
+			this.saldo = this.saldo - cantidad;
+
+			cuentaDestino.saldo = cuentaDestino.saldo + cantidad;
 		}
 	}
 }
